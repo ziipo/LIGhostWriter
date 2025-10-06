@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Ghost Writer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LinkedIn Ghost Writer</h1>
+            <p class="subtitle">Generate engaging LinkedIn posts from any URL</p>
+        </header>
+
+        <main>
+            <div id="input-section" class="section">
+                <div class="form-group">
+                    <label for="url-input">Paste your URL here:</label>
+                    <input
+                        type="url"
+                        id="url-input"
+                        placeholder="https://example.com/article"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="audience-input">Describe your audience:</label>
+                    <textarea
+                        id="audience-input"
+                        rows="4"
+                        placeholder="e.g., Software engineers interested in AI/ML, Startup founders, Marketing professionals..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button id="generate-btn" class="primary-btn">
+                    <span class="btn-text">Write My Post</span>
+                    <span class="spinner" style="display: none;"></span>
+                </button>
+            </div>
+
+            <div id="result-section" class="section" style="display: none;">
+                <h2>Your LinkedIn Post</h2>
+                <textarea
+                    id="post-output"
+                    rows="12"
+                    readonly
+                ></textarea>
+
+                <div class="button-group">
+                    <button id="copy-btn" class="secondary-btn">
+                        📋 Copy to Clipboard
+                    </button>
+                    <button id="share-btn" class="primary-btn">
+                        🔗 Share on LinkedIn
+                    </button>
+                </div>
+
+                <div id="instructions" class="instructions">
+                    Click "Share on LinkedIn" to open LinkedIn with your article link, then paste and edit the generated post from your clipboard.
+                </div>
+
+                <button id="new-post-btn" class="tertiary-btn">
+                    ← Create Another Post
+                </button>
+            </div>
+
+            <div id="error-section" class="section error" style="display: none;">
+                <p id="error-message"></p>
+                <button id="retry-btn" class="secondary-btn">Try Again</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by AI • <a href="https://github.com" target="_blank">View on GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
