@@ -1,5 +1,5 @@
 // Configuration
-const API_ENDPOINT = 'YOUR_VERCEL_API_ENDPOINT'; // Replace with your Vercel API endpoint
+const API_ENDPOINT = 'https://vercel-backend-bmvjo3t6f-kans-projects-d62f37a9.vercel.app'; // Replace with your Vercel API endpoint
 
 // DOM Elements
 const inputSection = document.getElementById('input-section');
