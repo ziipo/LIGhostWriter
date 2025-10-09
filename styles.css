@@ -29,6 +29,22 @@ header {
     text-align: center;
 }
 
+.logo {
+    width: 80px;
+    height: auto;
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
 header h1 {
     font-size: 2.5rem;
     margin-bottom: 10px;

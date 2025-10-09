@@ -1,61 +1,85 @@
-# LinkedIn Ghost Writer
+<div align="center">
+  <img src="GhostWriter.svg" alt="Ghost Writer Logo" width="150">
 
-A simple single-page application that generates engaging LinkedIn posts from any URL using AI.
+  # LinkedIn Ghost Writer
 
-## Features
+  *A simple single-page application that generates engaging LinkedIn posts from any URL using AI.*
 
-- Paste any URL you want to share on LinkedIn
-- Describe your target audience
-- AI generates a professional LinkedIn post
-- Copy the post to clipboard
-- Share directly to LinkedIn with one click
+  [![Live Demo](https://img.shields.io/badge/demo-live-blue)](https://ziipo.github.io/LIGhostWriter/)
+  [![Made with AI](https://img.shields.io/badge/powered%20by-Perplexity%20AI-orange)](https://www.perplexity.ai/)
+</div>
 
-## Setup
+---
 
-### Frontend (GitHub Pages)
+## ✨ Features
 
-1. Clone this repository
-2. Update the `API_ENDPOINT` in `app.js` with your Vercel backend URL
-3. Push to GitHub
-4. Enable GitHub Pages in repository settings (Settings → Pages → Source: main branch)
+- 📎 **Paste any URL** you want to share on LinkedIn
+- 👥 **Describe your target audience** for tailored content
+- 🤖 **AI-powered post generation** using Perplexity AI
+- 📋 **One-click copy** to clipboard
+- 🔗 **Direct LinkedIn sharing** with your original URL
+- 🚦 **Rate limiting** (20 posts/day) to control costs
+- 🎨 **Beautiful, responsive design**
 
-### Backend (Vercel)
+## 🚀 Quick Start
 
-You'll need to create a Vercel serverless function that:
+Visit the live demo at **[ziipo.github.io/LIGhostWriter](https://ziipo.github.io/LIGhostWriter/)**
 
-1. Accepts POST requests with `{ url: string, audience: string }`
-2. Calls your LLM to generate a LinkedIn post
-3. Returns `{ post: string }`
+1. Paste any article or blog post URL
+2. Describe your LinkedIn audience
+3. Click "Write My Post"
+4. Copy and share to LinkedIn!
 
-Example Vercel API endpoint structure:
-```javascript
-// api/generate-post.js
-export default async function handler(req, res) {
-    const { url, audience } = req.body;
+## 🛠️ Tech Stack
 
-    // Call your LLM here
-    const post = await generateLinkedInPost(url, audience);
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript
+- **Hosting**: GitHub Pages
+- **Backend**: Vercel Serverless Functions
+- **AI**: Perplexity AI API
+- **Rate Limiting**: Vercel KV (optional)
 
-    res.status(200).json({ post });
-}
+## 📂 Project Structure
+
+```
+LIGhostWriter/
+├── index.html          # Main page
+├── styles.css          # Styling & animations
+├── app.js             # Frontend logic
+├── GhostWriter.svg    # Logo
+└── VercelBackend/     # Backend (not in public repo)
+    ├── api/
+    │   └── generate-post.js
+    ├── lib/
+    │   ├── perplexity.js
+    │   ├── rateLimit.js
+    │   └── logger.js
+    └── vercel.json
 ```
 
-## Usage
+## 💻 Local Development
 
-1. Visit your GitHub Pages URL
-2. Paste the URL you want to share
-3. Describe your target audience
-4. Click "Write My Post"
-5. Copy the generated post and share to LinkedIn
+See the [VercelBackend README](VercelBackend/README.md) for full setup instructions.
 
-## Technologies
+## 📸 Screenshots
 
-- HTML5
-- CSS3 (with gradient design)
-- Vanilla JavaScript
-- GitHub Pages for hosting
-- Vercel for backend API
+<div align="center">
+  <img src="GhostWriter.svg" alt="Ghost Writer in action" width="100">
 
-## License
+  *The friendly ghost helping you write better LinkedIn posts!*
+</div>
+
+## 🤝 Contributing
+
+Feel free to open issues or submit pull requests!
+
+## 📄 License
 
 MIT
+
+---
+
+<div align="center">
+  Made with ❤️ using Perplexity AI
+
+  <img src="GhostWriter.svg" alt="Ghost Writer" width="60">
+</div>
