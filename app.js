@@ -8,6 +8,7 @@ const errorSection = document.getElementById('error-section');
 
 const urlInput = document.getElementById('url-input');
 const audienceInput = document.getElementById('audience-input');
+const layItOnThickCheckbox = document.getElementById('lay-it-on-thick');
 const generateBtn = document.getElementById('generate-btn');
 const btnText = document.querySelector('.btn-text');
 const spinner = document.querySelector('.spinner');
@@ -23,8 +24,9 @@ const retryBtn = document.getElementById('retry-btn');
 // Store the original URL for sharing
 let originalUrl = '';
 
-// localStorage key for audience
+// localStorage keys
 const AUDIENCE_STORAGE_KEY = 'lighostwriter_audience';
+const LAY_IT_ON_THICK_KEY = 'lighostwriter_layitonthick';
 
 // Event Listeners
 generateBtn.addEventListener('click', handleGenerate);
@@ -42,6 +44,11 @@ audienceInput.addEventListener('input', () => {
     }, 500); // Wait 500ms after user stops typing
 });
 
+// Save checkbox state to localStorage when changed
+layItOnThickCheckbox.addEventListener('change', () => {
+    saveLayItOnThick(layItOnThickCheckbox.checked);
+});
+
 // Allow Enter key in URL input to submit
 urlInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') {
@@ -53,6 +60,7 @@ urlInput.addEventListener('keypress', (e) => {
 async function handleGenerate() {
     const url = urlInput.value.trim();
     const audience = audienceInput.value.trim();
+    const layItOnThick = layItOnThickCheckbox.checked;
 
     // Validation
     if (!url || !audience) {
@@ -80,6 +88,7 @@ async function handleGenerate() {
             body: JSON.stringify({
                 url: url,
                 audience: audience,
+                layItOnThick: layItOnThick,
             }),
         });
 
@@ -209,6 +218,26 @@ function loadAudience() {
     }
 }
 
+function saveLayItOnThick(checked) {
+    try {
+        localStorage.setItem(LAY_IT_ON_THICK_KEY, checked.toString());
+    } catch (error) {
+        console.error('Failed to save checkbox state to localStorage:', error);
+    }
+}
+
+function loadLayItOnThick() {
+    try {
+        const savedState = localStorage.getItem(LAY_IT_ON_THICK_KEY);
+        if (savedState !== null) {
+            layItOnThickCheckbox.checked = savedState === 'true';
+        }
+    } catch (error) {
+        console.error('Failed to load checkbox state from localStorage:', error);
+    }
+}
+
 // Initialize
 loadAudience(); // Load saved audience on page load
+loadLayItOnThick(); // Load saved checkbox state
 urlInput.focus();
