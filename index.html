@@ -33,13 +33,14 @@
         <header>
             <img src="GhostWriter.svg" alt="Ghost Writer" class="logo">
             <h1>LinkedIn Ghost Writer</h1>
-            <p class="subtitle">Generate engaging LinkedIn posts from any URL</p>
+            <p class="subtitle">Found something online you want to share?</p>
+            <p class="subtitle">Generate engaging LinkedIn posts about any URL</p>
         </header>
 
         <main>
             <div id="input-section" class="section">
                 <div class="form-group">
-                    <label for="url-input">Paste your URL here:</label>
+                    <label for="url-input">Paste the URL you want to share with your network:</label>
                     <input
                         type="url"
                         id="url-input"
@@ -49,7 +50,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="audience-input">Describe your audience:</label>
+                    <label for="audience-input">Describe your post's target audience:</label>
                     <textarea
                         id="audience-input"
                         rows="4"
@@ -70,9 +71,11 @@
                 </div>
 
                 <button id="generate-btn" class="primary-btn">
-                    <span class="btn-text">Write My Post</span>
+                    <span class="btn-text">Draft My Post</span>
                     <span class="spinner" style="display: none;"></span>
                 </button>
+
+                <p class="privacy-note">Try it! Nothing gets posted without your revision/approval</p>
             </div>
 
             <div id="result-section" class="section" style="display: none;">
