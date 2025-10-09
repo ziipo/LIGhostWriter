@@ -23,12 +23,24 @@ const retryBtn = document.getElementById('retry-btn');
 // Store the original URL for sharing
 let originalUrl = '';
 
+// localStorage key for audience
+const AUDIENCE_STORAGE_KEY = 'lighostwriter_audience';
+
 // Event Listeners
 generateBtn.addEventListener('click', handleGenerate);
 copyBtn.addEventListener('click', handleCopy);
 shareBtn.addEventListener('click', handleShare);
 newPostBtn.addEventListener('click', resetForm);
 retryBtn.addEventListener('click', resetForm);
+
+// Save audience to localStorage when user types (debounced)
+let audienceSaveTimeout;
+audienceInput.addEventListener('input', () => {
+    clearTimeout(audienceSaveTimeout);
+    audienceSaveTimeout = setTimeout(() => {
+        saveAudience(audienceInput.value);
+    }, 500); // Wait 500ms after user stops typing
+});
 
 // Allow Enter key in URL input to submit
 urlInput.addEventListener('keypress', (e) => {
@@ -177,5 +189,26 @@ function hideError() {
     errorSection.style.display = 'none';
 }
 
+// localStorage Functions
+function saveAudience(audience) {
+    try {
+        localStorage.setItem(AUDIENCE_STORAGE_KEY, audience);
+    } catch (error) {
+        console.error('Failed to save audience to localStorage:', error);
+    }
+}
+
+function loadAudience() {
+    try {
+        const savedAudience = localStorage.getItem(AUDIENCE_STORAGE_KEY);
+        if (savedAudience) {
+            audienceInput.value = savedAudience;
+        }
+    } catch (error) {
+        console.error('Failed to load audience from localStorage:', error);
+    }
+}
+
 // Initialize
+loadAudience(); // Load saved audience on page load
 urlInput.focus();
