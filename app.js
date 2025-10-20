@@ -25,6 +25,9 @@ const toggleSuggestionsBtn = document.getElementById('toggle-suggestions');
 const suggestionsContent = document.getElementById('suggestions-content');
 const suggestionsList = document.getElementById('suggestions-list');
 
+const inputHeaderToggle = document.getElementById('input-header-toggle');
+const inputContent = document.getElementById('input-content');
+
 // Store the original URL for sharing
 let originalUrl = '';
 
@@ -39,6 +42,7 @@ shareBtn.addEventListener('click', handleShare);
 newPostBtn.addEventListener('click', resetForm);
 retryBtn.addEventListener('click', resetForm);
 toggleSuggestionsBtn.addEventListener('click', toggleSuggestions);
+inputHeaderToggle.addEventListener('click', toggleInputSection);
 
 // Save audience to localStorage when user types (debounced)
 let audienceSaveTimeout;
@@ -156,11 +160,14 @@ function resetForm() {
     postOutput.value = '';
     originalUrl = '';
 
-    // Re-enable inputs
+    // Re-enable inputs and expand input content
     urlInput.disabled = false;
     audienceInput.disabled = false;
     layItOnThickCheckbox.disabled = false;
     generateBtn.style.display = '';
+    inputContent.style.display = 'block';
+    const arrow = inputHeaderToggle.querySelector('.collapse-arrow');
+    arrow.textContent = '▼';
 
     inputSection.style.display = 'block';
     resultSection.style.display = 'none';
@@ -194,11 +201,16 @@ function setLoadingState(isLoading) {
 function showResult(post) {
     postOutput.value = post;
 
-    // Keep input section visible but disable inputs
+    // Keep input section visible but disable inputs and collapse it
     urlInput.disabled = true;
     audienceInput.disabled = true;
     layItOnThickCheckbox.disabled = true;
     generateBtn.style.display = 'none';
+
+    // Collapse the input content
+    inputContent.style.display = 'none';
+    const arrow = inputHeaderToggle.querySelector('.collapse-arrow');
+    arrow.textContent = '▶';
 
     resultSection.style.display = 'block';
     errorSection.style.display = 'none';
@@ -251,6 +263,20 @@ function loadLayItOnThick() {
         }
     } catch (error) {
         console.error('Failed to load checkbox state from localStorage:', error);
+    }
+}
+
+// Input Section Toggle
+function toggleInputSection() {
+    const isVisible = inputContent.style.display !== 'none';
+    const arrow = inputHeaderToggle.querySelector('.collapse-arrow');
+
+    if (isVisible) {
+        inputContent.style.display = 'none';
+        arrow.textContent = '▶';
+    } else {
+        inputContent.style.display = 'block';
+        arrow.textContent = '▼';
     }
 }
 
