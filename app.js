@@ -151,6 +151,12 @@ function resetForm() {
     postOutput.value = '';
     originalUrl = '';
 
+    // Re-enable inputs
+    urlInput.disabled = false;
+    audienceInput.disabled = false;
+    layItOnThickCheckbox.disabled = false;
+    generateBtn.style.display = '';
+
     inputSection.style.display = 'block';
     resultSection.style.display = 'none';
     errorSection.style.display = 'none';
@@ -182,7 +188,13 @@ function setLoadingState(isLoading) {
 
 function showResult(post) {
     postOutput.value = post;
-    inputSection.style.display = 'none';
+
+    // Keep input section visible but disable inputs
+    urlInput.disabled = true;
+    audienceInput.disabled = true;
+    layItOnThickCheckbox.disabled = true;
+    generateBtn.style.display = 'none';
+
     resultSection.style.display = 'block';
     errorSection.style.display = 'none';
 }
