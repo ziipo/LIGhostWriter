@@ -288,6 +288,87 @@ footer a:hover {
     text-decoration: underline;
 }
 
+/* Suggested URLs Section */
+.suggested-urls {
+    margin-top: 15px;
+}
+
+.toggle-suggestions {
+    background: transparent;
+    border: none;
+    color: #0077b5;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 8px 0;
+    text-align: left;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.toggle-suggestions:hover {
+    color: #005885;
+    text-decoration: underline;
+}
+
+.suggestions-content {
+    margin-top: 10px;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.suggestions-list {
+    background: #f8f9fa;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.suggestion-item {
+    display: block;
+    padding: 10px 12px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.suggestion-item:hover {
+    background: #e3f2fd;
+    border-color: #0077b5;
+    transform: translateX(4px);
+}
+
+.loading-suggestions {
+    padding: 10px;
+    text-align: center;
+    color: #888;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.suggestions-error {
+    padding: 10px;
+    text-align: center;
+    color: #c62828;
+    font-size: 0.9rem;
+}
+
 @media (max-width: 600px) {
     header h1 {
         font-size: 1.8rem;

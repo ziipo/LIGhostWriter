@@ -21,6 +21,10 @@ const newPostBtn = document.getElementById('new-post-btn');
 const errorMessage = document.getElementById('error-message');
 const retryBtn = document.getElementById('retry-btn');
 
+const toggleSuggestionsBtn = document.getElementById('toggle-suggestions');
+const suggestionsContent = document.getElementById('suggestions-content');
+const suggestionsList = document.getElementById('suggestions-list');
+
 // Store the original URL for sharing
 let originalUrl = '';
 
@@ -34,6 +38,7 @@ copyBtn.addEventListener('click', handleCopy);
 shareBtn.addEventListener('click', handleShare);
 newPostBtn.addEventListener('click', resetForm);
 retryBtn.addEventListener('click', resetForm);
+toggleSuggestionsBtn.addEventListener('click', toggleSuggestions);
 
 // Save audience to localStorage when user types (debounced)
 let audienceSaveTimeout;
@@ -249,7 +254,74 @@ function loadLayItOnThick() {
     }
 }
 
+// Suggested URLs Functions
+function toggleSuggestions() {
+    const isVisible = suggestionsContent.style.display === 'block';
+
+    if (isVisible) {
+        suggestionsContent.style.display = 'none';
+        toggleSuggestionsBtn.textContent = 'or try one of these... ▼';
+    } else {
+        suggestionsContent.style.display = 'block';
+        toggleSuggestionsBtn.textContent = 'or try one of these... ▲';
+    }
+}
+
+async function loadHackerNewsStories() {
+    try {
+        // Fetch top stories IDs
+        const topStoriesResponse = await fetch('https://hacker-news.firebaseio.com/v0/topstories.json');
+        const topStoryIds = await topStoriesResponse.json();
+
+        // Get the top 3 story IDs
+        const top3Ids = topStoryIds.slice(0, 3);
+
+        // Fetch details for each story
+        const storyPromises = top3Ids.map(id =>
+            fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`).then(res => res.json())
+        );
+
+        const stories = await Promise.all(storyPromises);
+
+        // Display stories
+        displaySuggestions(stories);
+    } catch (error) {
+        console.error('Failed to load HackerNews stories:', error);
+        suggestionsList.innerHTML = '<div class="suggestions-error">Failed to load stories. Please try again later.</div>';
+    }
+}
+
+function displaySuggestions(stories) {
+    suggestionsList.innerHTML = stories
+        .filter(story => story && story.url) // Filter out stories without URLs
+        .map(story => `
+            <a href="#" class="suggestion-item" data-url="${escapeHtml(story.url)}">
+                ${escapeHtml(story.title)}
+            </a>
+        `)
+        .join('');
+
+    // Add click handlers to suggestion items
+    document.querySelectorAll('.suggestion-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            const url = item.getAttribute('data-url');
+            urlInput.value = url;
+            suggestionsContent.style.display = 'none';
+            toggleSuggestionsBtn.textContent = 'or try one of these... ▼';
+            urlInput.focus();
+        });
+    });
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
 // Initialize
 loadAudience(); // Load saved audience on page load
 loadLayItOnThick(); // Load saved checkbox state
+loadHackerNewsStories(); // Load suggested URLs
 urlInput.focus();

@@ -47,6 +47,17 @@
                         placeholder="https://example.com/article"
                         required
                     >
+
+                    <div class="suggested-urls">
+                        <button type="button" id="toggle-suggestions" class="toggle-suggestions">
+                            or try one of these... ▼
+                        </button>
+                        <div id="suggestions-content" class="suggestions-content" style="display: none;">
+                            <div id="suggestions-list" class="suggestions-list">
+                                <div class="loading-suggestions">Loading trending stories...</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="form-group">
