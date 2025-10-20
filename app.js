@@ -286,10 +286,10 @@ function toggleSuggestions() {
 
     if (isVisible) {
         suggestionsContent.style.display = 'none';
-        toggleSuggestionsBtn.textContent = 'or try one of these... ▼';
+        toggleSuggestionsBtn.textContent = 'or try one of these stories trending on Hacker News ▼';
     } else {
         suggestionsContent.style.display = 'block';
-        toggleSuggestionsBtn.textContent = 'or try one of these... ▲';
+        toggleSuggestionsBtn.textContent = 'or try one of these stories trending on Hacker News ▲';
     }
 }
 
@@ -334,7 +334,7 @@ function displaySuggestions(stories) {
             const url = item.getAttribute('data-url');
             urlInput.value = url;
             suggestionsContent.style.display = 'none';
-            toggleSuggestionsBtn.textContent = 'or try one of these... ▼';
+            toggleSuggestionsBtn.textContent = 'or try one of these stories trending on Hacker News ▼';
             urlInput.focus();
         });
     });
